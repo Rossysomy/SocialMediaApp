@@ -1,78 +1,73 @@
-{% extends "FeedApp/base.html" %}
+{% load bootstrap4 %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>FeedApp</title>
+    {% bootstrap_css %}
+    {% bootstrap_javascript jquery='full' %}
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: #f5f5f3; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
 
-{% block page_header %}
-<style>
-    .hero {
-        background: linear-gradient(135deg, #667eea 0%, #f64f59 50%, #f093fb 100%);
-        border-radius: 12px;
-        padding: 60px 40px;
-        color: white;
-        text-align: center;
-        box-shadow: 0 8px 32px rgba(102, 126, 234, 0.4);
-    }
-    .hero h1 {
-        font-size: 4rem;
-        font-weight: 800;
-        letter-spacing: 2px;
-        text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
-    }
-    .hero p {
-        font-size: 1.4rem;
-        margin-bottom: 30px;
-        opacity: 0.95;
-    }
-    .hero .btn-join {
-        background: white;
-        color: #667eea;
-        font-weight: 700;
-        font-size: 1.1rem;
-        padding: 12px 36px;
-        border-radius: 50px;
-        border: none;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-        transition: transform 0.2s;
-    }
-    .hero .btn-join:hover {
-        transform: scale(1.05);
-        color: #f64f59;
-    }
-    .features {
-        display: flex;
-        justify-content: space-around;
-        margin-top: 40px;
-        flex-wrap: wrap;
-        gap: 20px;
-    }
-    .feature-card {
-        background: linear-gradient(135deg, #f093fb, #f5576c);
-        border-radius: 10px;
-        padding: 20px 28px;
-        color: white;
-        text-align: center;
-        min-width: 150px;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
-    }
-    .feature-card:nth-child(2) {
-        background: linear-gradient(135deg, #4facfe, #00f2fe);
-    }
-    .feature-card:nth-child(3) {
-        background: linear-gradient(135deg, #43e97b, #38f9d7);
-    }
-    .feature-card h5 {
-        font-weight: 700;
-        margin: 0;
-    }
-</style>
+        /* Navbar */
+        .top-nav { background: white; padding: 16px 48px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e8e8e8; }
+        .top-nav .brand { font-size: 1.2rem; font-weight: 700; color: #111; text-decoration: none; }
+        .top-nav .nav-actions a { margin-left: 12px; padding: 8px 20px; border-radius: 6px; font-size: 0.9rem; font-weight: 500; text-decoration: none; }
+        .btn-login { border: 1px solid #ccc; color: #111; background: white; }
+        .btn-login:hover { background: #f0f0f0; color: #111; }
+        .btn-register { background: #111; color: white; border: 1px solid #111; }
+        .btn-register:hover { background: #333; color: white; }
 
-<div class="hero">
-    <h1>Feed</h1>
-    <p>A Social Network where you can be you.</p>
-    <a class="btn-join" href="{% url 'users:register' %}">Join Now &raquo;</a>
+        /* Hero layout */
+        .hero-wrapper { flex: 1; display: flex; align-items: center; justify-content: center; padding: 60px 48px; max-width: 600px; margin: 0 auto; width: 100%; }
 
-    <div class="features">
-        <div class="feature-card"><h5>Connect with Friends</h5></div>
-        <div class="feature-card"><h5>Share Your Posts</h5></div>
-        <div class="feature-card"><h5>Like & Comment</h5></div>
+        /* Left side */
+        .hero-left { flex: 1; max-width: 480px; }
+        .hero-left h1 { font-size: 3rem; font-weight: 800; color: #111; line-height: 1.15; margin-bottom: 16px; }
+        .hero-left p { font-size: 1.05rem; color: #666; margin-bottom: 36px; line-height: 1.6; }
+        .login-card { background: white; border: 1px solid #e0e0e0; border-radius: 12px; padding: 32px; }
+        .login-card h4 { font-weight: 700; font-size: 1.1rem; margin-bottom: 20px; text-align: center; color: #111; }
+        .login-card .btn-black { display: block; width: 100%; background: #111; color: white; border: none; padding: 12px; border-radius: 6px; font-size: 1rem; font-weight: 600; text-align: center; text-decoration: none; }
+        .login-card .btn-black:hover { background: #333; color: white; }
+        .login-card .divider { display: flex; align-items: center; margin: 18px 0; color: #aaa; font-size: 0.85rem; }
+        .login-card .divider::before, .login-card .divider::after { content: ''; flex: 1; height: 1px; background: #e0e0e0; }
+        .login-card .divider span { margin: 0 12px; }
+        .login-card .register-text { text-align: center; color: #555; font-size: 0.95rem; }
+        .login-card .register-text a { font-weight: 700; color: #111; text-decoration: none; }
+        .login-card .register-text a:hover { text-decoration: underline; }
+
+
+        /* Footer */
+        footer { text-align: center; padding: 24px; color: #aaa; font-size: 0.8rem; border-top: 1px solid #e8e8e8; background: white; }
+    </style>
+</head>
+<body>
+
+    <nav class="top-nav">
+        <a class="brand" href="#">FeedApp</a>
+        <div class="nav-actions">
+            <a href="{% url 'users:login' %}" class="btn-login">Log in</a>
+            <a href="{% url 'users:register' %}" class="btn-register">Register</a>
+        </div>
+    </nav>
+
+    <div class="hero-wrapper">
+        <div class="hero-left">
+            <h1>A place to share your world.</h1>
+            <p>Connect with friends, share moments, and discover what's happening around you.</p>
+            <div class="login-card">
+                <h4>Welcome to FeedApp</h4>
+                <a href="{% url 'users:login' %}" class="btn-black">Log in</a>
+                <div class="divider"><span>or</span></div>
+                <p class="register-text">Don't have an account? <a href="{% url 'users:register' %}">Register</a></p>
+            </div>
+        </div>
+
     </div>
-</div>
-{% endblock page_header %}
+
+    <footer>&copy; 2026 FeedApp. All rights reserved.</footer>
+
+</body>
+</html>
