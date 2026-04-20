@@ -1,12 +1,78 @@
 {% extends "FeedApp/base.html" %}
 
 {% block page_header %}
-    <div class="jumbotron">
-       <h1 class="display-3">Feed</h1>
-            <p class="lead">A Social Network where you can be you.
-            </p>
+<style>
+    .hero {
+        background: linear-gradient(135deg, #667eea 0%, #f64f59 50%, #f093fb 100%);
+        border-radius: 12px;
+        padding: 60px 40px;
+        color: white;
+        text-align: center;
+        box-shadow: 0 8px 32px rgba(102, 126, 234, 0.4);
+    }
+    .hero h1 {
+        font-size: 4rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+    }
+    .hero p {
+        font-size: 1.4rem;
+        margin-bottom: 30px;
+        opacity: 0.95;
+    }
+    .hero .btn-join {
+        background: white;
+        color: #667eea;
+        font-weight: 700;
+        font-size: 1.1rem;
+        padding: 12px 36px;
+        border-radius: 50px;
+        border: none;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        transition: transform 0.2s;
+    }
+    .hero .btn-join:hover {
+        transform: scale(1.05);
+        color: #f64f59;
+    }
+    .features {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 40px;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    .feature-card {
+        background: linear-gradient(135deg, #f093fb, #f5576c);
+        border-radius: 10px;
+        padding: 20px 28px;
+        color: white;
+        text-align: center;
+        min-width: 150px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+    .feature-card:nth-child(2) {
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+    }
+    .feature-card:nth-child(3) {
+        background: linear-gradient(135deg, #43e97b, #38f9d7);
+    }
+    .feature-card h5 {
+        font-weight: 700;
+        margin: 0;
+    }
+</style>
 
-            <a class="btn btn-lg btn-outline-primary" href="{% url 'users:register' %}"
-            role="button">Join Now &raquo;</a>
+<div class="hero">
+    <h1>Feed</h1>
+    <p>A Social Network where you can be you.</p>
+    <a class="btn-join" href="{% url 'users:register' %}">Join Now &raquo;</a>
+
+    <div class="features">
+        <div class="feature-card"><h5>Connect with Friends</h5></div>
+        <div class="feature-card"><h5>Share Your Posts</h5></div>
+        <div class="feature-card"><h5>Like & Comment</h5></div>
     </div>
+</div>
 {% endblock page_header %}
