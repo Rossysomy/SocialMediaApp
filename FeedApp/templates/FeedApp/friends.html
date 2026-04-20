@@ -14,6 +14,8 @@
      </style>
 
      <h2><p>My Friends</p></h2>
+        <form action="{% url 'FeedApp:friends' %}" method='post'>
+        {% csrf_token %}
         <table>
             <tr>
                 <th>Username</th>
@@ -21,8 +23,9 @@
                 <th>Last Name</th>
                 <th>Email</th>
                 <th>Member Since</th>
+                <th>Action</th>
             </tr>
-    
+
             {% for friends in user_friends_profiles %}
             <tr>
                 <td>{{friends.user.username}}</td>
@@ -30,9 +33,11 @@
                 <td>{{friends.last_name}}</td>
                 <td>{{friends.email}}</td>
                 <td>{{friends.created|date:"M d, Y"}}</td>
+                <td><button type="submit" name="remove_friend" value="{{friends.user.id}}" class="btn btn-outline-danger btn-sm">Remove</button></td>
             </tr>
             {% endfor %}
         </table>
+        </form>
         <br><br>
 
         <h2><p>Friend Requests Sent</p></h2>

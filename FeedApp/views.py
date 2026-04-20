@@ -95,6 +95,10 @@ def comments(request, post_id):
         comment = request.POST.get("comment")
         Comment.objects.create(post_id=post_id,username=request.user, text=comment, date_added=date.today())
 
+    if request.method == 'POST' and request.POST.get("delete_comment"):
+        comment_id = request.POST.get("delete_comment")
+        Comment.objects.filter(id=comment_id, username=request.user).delete()
+
     comments = Comment.objects.filter(post=post_id)
     post = Post.objects.get(id=post_id)
 
@@ -146,6 +150,18 @@ def friends(request):
             relationship_obj = Relationship.objects.get(id=sender)
             user_profile.friends.add(relationship_obj.sender.user)
             relationship_obj.sender.friends.add(request.user)
+        return redirect('FeedApp:friends')
+
+    #this is to process remove friend requests
+    if request.method == 'POST' and request.POST.get("remove_friend"):
+        friend_user_id = request.POST.get("remove_friend")
+        from django.contrib.auth.models import User as AuthUser
+        friend_user = AuthUser.objects.get(id=friend_user_id)
+        friend_profile = Profile.objects.get(user=friend_user)
+        user_profile.friends.remove(friend_user)
+        friend_profile.friends.remove(request.user)
+        Relationship.objects.filter(sender=user_profile, receiver=friend_profile).delete()
+        Relationship.objects.filter(sender=friend_profile, receiver=user_profile).delete()
         return redirect('FeedApp:friends')
 
     context = {'user_friends_profiles':user_friends_profiles,'user_relationships':user_relationships,
